@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package chat;
+
+// Chat service with bi-directional streaming
+service ChatService {
+    // Bi-directional streaming for real-time chat
+    rpc Chat(stream ChatMessage) returns (stream ChatMessage);
+}
+
+// Message sent between users
+message ChatMessage {
+    string room_id = 1;      // Chat room identifier
+    string sender_id = 2;    // User ID of sender
+    string sender_name = 3;  // Username of sender
+    string content = 4;      // Message content
+    int64 timestamp = 5;     // Unix timestamp in milliseconds
+}
+
+// Request to join a chat room
+message JoinRoomRequest {
+    string room_id = 1;
+    string user_id = 2;
+    string user_name = 3;
+}
